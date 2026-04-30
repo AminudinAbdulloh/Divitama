@@ -35,9 +35,6 @@
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="13 5 20 12 13 19"/><path d="M20 12H4"/></svg>
     </button>
   </form>
-  <p class="text-muted" style="margin-top:1rem;font-size:.75rem;text-align:center">
-    Gunakan akun admin yang sudah dibuat di database.
-  </p>
 </div>
 <?= $this->endSection() ?>
 
