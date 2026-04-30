@@ -1,2 +1,9 @@
 User-agent: *
-Disallow: 
+Allow: /
+
+# Admin areas
+Disallow: /admin/
+Disallow: /login
+
+# Sitemaps
+Sitemap: <?= base_url('sitemap.xml') ?>
