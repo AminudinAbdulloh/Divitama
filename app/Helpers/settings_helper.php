@@ -30,3 +30,21 @@ if (! function_exists('get_setting')) {
         return $val;
     }
 }
+
+if (! function_exists('wa_link')) {
+    /**
+     * Generate WhatsApp link with pre-filled message.
+     */
+    function wa_link(string $message = '')
+    {
+        $phone = get_setting('contact_whatsapp');
+        // Clean phone number (remove +, spaces, etc)
+        $phone = preg_replace('/[^0-9]/', '', $phone);
+        
+        if (empty($message)) {
+            $message = "Hai Dinamika Visitama Indonesia, saya tertarik dengan layanan Anda, saya ingin mengetahui lebih lengkap terkait layanan ...";
+        }
+        
+        return "https://wa.me/{$phone}?text=" . urlencode($message);
+    }
+}

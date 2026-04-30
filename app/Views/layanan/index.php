@@ -1,12 +1,11 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('title') ?>Layanan — Divitama Consulting<?= $this->endSection() ?>
-<?= $this->section('description') ?>Layanan konsultasi TI: Perencanaan TI, Data Center, Cybersecurity, ISO 9001/20000-1/27001, serta Pelatihan & Sertifikasi BNSP.<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 
 <section class="page-hero page-hero--layanan">
   <div class="container">
-    <div class="tag">Layanan Kami</div>
+    <div class="tag">Layanan</div>
     <div class="breadcrumb">
       <a href="<?= base_url() ?>">Home</a>
       <span class="breadcrumb-sep">/</span>
@@ -26,7 +25,7 @@
           <div class="card-img-full" style="background:var(--muted); display:flex; align-items:center; justify-content:center; color:var(--muted-fg);">No Image</div>
         <?php endif; ?>
         <h3><?= esc($s['title']) ?></h3>
-        <p><?= esc($s['desc']) ?></p>
+        <p><?= mb_strimwidth(strip_tags($s['desc']), 0, 150, "...") ?></p>
         <ul class="layanan-features">
           <?php foreach ($s['features'] as $f): ?>
           <li>

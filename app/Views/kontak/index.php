@@ -1,6 +1,5 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('title') ?>Kontak — Divitama Consulting<?= $this->endSection() ?>
-<?= $this->section('description') ?>Hubungi PT. Dinamika Visitama Indonesia untuk konsultasi TI, sertifikasi ISO, dan pelatihan kompetensi BNSP.<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 

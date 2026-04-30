@@ -65,9 +65,29 @@ class Dashboard extends BaseController
         }
         unset($m);
 
-        $topServices = [];
+        // Recent Activities (Mix of Articles & Services)
+        $latestArticles = $db->table('articles')
+            ->select('judul as name, created_at, "artikel" as type')
+            ->orderBy('created_at', 'DESC')
+            ->limit(3)
+            ->get()->getResultArray();
+            
+        $latestServices = $db->table('services')
+            ->select('name, created_at, "layanan" as type')
+            ->orderBy('created_at', 'DESC')
+            ->limit(3)
+            ->get()->getResultArray();
+            
+        $recentActivities = array_merge($latestArticles, $latestServices);
+        usort($recentActivities, fn($a, $b) => strcmp($b['created_at'], $a['created_at']));
+        $recentActivities = array_slice($recentActivities, 0, 5);
+        
+        foreach ($recentActivities as &$act) {
+            $act['time'] = $this->formatRelativeTime($act['created_at']);
+        }
+        unset($act);
 
-        return view('admin/dashboard', compact('stats', 'recentMessages', 'topServices'));
+        return view('admin/dashboard', compact('stats', 'recentMessages', 'recentActivities'));
     }
 
     private function formatRelativeTime(?string $datetime): string

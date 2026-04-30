@@ -40,7 +40,14 @@
                   <span style="color:var(--muted-fg); font-style:italic; font-size:.875rem;">Tidak ada gambar</span>
                 <?php endif; ?>
               <?php else: ?>
-                <div style="font-size:.9375rem; color:var(--foreground); line-height:1.6; white-space:pre-wrap;"><?= !empty($s['value']) ? esc($s['value']) : '<span style="color:var(--muted-fg); font-style:italic;">Belum diatur</span>' ?></div>
+                <?php if ($s['key'] === 'contact_map' && !empty($s['value'])): ?>
+                  <div style="border-radius:4px; overflow:hidden; border:1px solid var(--border); height:250px; background:var(--muted);">
+                    <style>iframe { width:100% !important; height:100% !important; border:0; }</style>
+                    <?= $s['value'] ?>
+                  </div>
+                <?php else: ?>
+                  <div style="font-size:.9375rem; color:var(--foreground); line-height:1.6; white-space:pre-wrap;"><?= !empty($s['value']) ? esc($s['value']) : '<span style="color:var(--muted-fg); font-style:italic;">Belum diatur</span>' ?></div>
+                <?php endif; ?>
               <?php endif; ?>
             </div>
           </div>

@@ -66,9 +66,31 @@
       <textarea id="features" name="features" class="form-control" rows="5" placeholder="Tambahkan fitur..."><?= esc($featuresText) ?></textarea>
     </div>
 
-    <button type="submit" class="btn btn-hero" style="justify-content:center">
-      Simpan Perubahan
-    </button>
+    <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+      <a href="<?= base_url('/admin/layanan') ?>" class="btn btn-outline" style="background:#fff">Batal</a>
+      <button type="submit" class="btn btn-hero">Simpan Layanan</button>
+    </div>
   </form>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+  selector: '#deskripsi',
+  plugins: [
+    'emoticons', 'fullscreen', 'code', 'preview', 'help',
+    'lists', 'link', 'image', 'media', 'table',
+    'charmap', 'pagebreak', 'nonbreaking', 'wordcount'
+  ],
+  toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table link image media | fullscreen code preview',
+  height: 400,
+  menubar: false,
+  promotion: false,
+  branding: false,
+  setup: function(editor) {
+    editor.on('keyup change blur', function() {
+      editor.save();
+    });
+  }
+});
+</script>
 <?= $this->endSection() ?>

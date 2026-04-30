@@ -10,6 +10,23 @@
 </head>
 <body>
 
+<!-- ── Top Header ── -->
+<div class="top-header">
+  <div class="container top-header-inner">
+    <div class="top-header-left">
+      <a href="mailto:<?= get_setting('contact_email') ?>"><?= icon_svg('email', 14) ?> <span><?= get_setting('contact_email') ?></span></a>
+      <a href="tel:<?= get_setting('contact_phone') ?>"><?= icon_svg('phone', 14) ?> <span><?= get_setting('contact_phone') ?></span></a>
+    </div>
+    <div class="top-header-right">
+      <?php foreach(['facebook','instagram','tiktok','youtube'] as $s): ?>
+        <?php if ($url = get_setting('social_'.$s)): ?>
+          <a href="<?= $url ?>" target="_blank" title="<?= ucfirst($s) ?>"><?= icon_svg($s, 14) ?></a>
+        <?php endif; ?>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</div>
+
 <!-- ── Navbar ── -->
 <nav class="navbar">
   <div class="container navbar-inner">
@@ -24,7 +41,7 @@
         <a href="<?= base_url('artikel') ?>"  <?= str_contains(current_url(), '/artikel') ? 'class="active"' : '' ?>>Artikel</a>
         <a href="<?= base_url('kontak') ?>"   <?= str_contains(current_url(), '/kontak')  ? 'class="active"' : '' ?>>Kontak</a>
       </nav>
-      <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Daftar Sekarang</a>
+      <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero btn-lg">Daftar Sekarang</a>
     </div>
 
     <button class="navbar-toggle" onclick="toggleNav()" aria-label="Toggle menu">
@@ -37,7 +54,7 @@
     <a href="<?= base_url('layanan') ?>" <?= str_contains(current_url(), '/layanan') ? 'class="active"' : '' ?>>Layanan</a>
     <a href="<?= base_url('artikel') ?>" <?= str_contains(current_url(), '/artikel') ? 'class="active"' : '' ?>>Artikel</a>
     <a href="<?= base_url('kontak') ?>" <?= str_contains(current_url(), '/kontak') ? 'class="active"' : '' ?>>Kontak</a>
-    <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-w-full" style="margin-top:.75rem">Daftar Sekarang</a>
+    <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero btn-w-full" style="margin-top:.75rem">Daftar Sekarang</a>
   </div>
 </nav>
 

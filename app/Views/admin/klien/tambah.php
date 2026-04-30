@@ -36,9 +36,9 @@
       <small style="color:var(--muted-fg);display:block;margin-top:.25rem">Format: JPG, PNG, WEBP, atau SVG. Maks 2MB.</small>
     </div>
 
-    <div style="display:flex;gap:1rem">
+    <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+      <a href="<?= base_url('/admin/klien') ?>" class="btn btn-outline" style="background:#fff">Batal</a>
       <button type="submit" class="btn btn-hero">Simpan Klien</button>
-      <a href="<?= base_url('/admin/klien') ?>" class="btn btn-ghost">Batal</a>
     </div>
   </form>
 </div>

@@ -15,7 +15,7 @@
     <h1><?= get_setting('hero_title') ?></h1>
     <p><?= get_setting('hero_description') ?></p>
     <div class="hero-btns">
-      <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Hubungi Kami &rarr;</a>
+      <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero btn-lg">Hubungi Kami &rarr;</a>
       <a href="<?= base_url('layanan') ?>" class="btn btn-outline-light btn-lg">Lihat Layanan</a>
     </div>
   </div>
@@ -42,7 +42,7 @@
       </div>
       <div style="align-self: start;">
         <div class="section-tag" style="justify-content: flex-start; margin-bottom: 1.5rem;">Tentang Kami</div>
-        <p class="section-desc"><?= get_setting('about_description') ?></p>
+        <div class="section-desc" style="line-height:1.7"><?= get_setting('about_description') ?></div>
         <div style="margin-top:2rem">
           <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Info Selengkapnya</a>
         </div>
@@ -69,7 +69,7 @@
                 <div class="card-img-full" style="background:var(--muted); display:flex; align-items:center; justify-content:center; color:var(--muted-fg);">No Image</div>
               <?php endif; ?>
               <h3><?= esc($s['name']) ?></h3>
-              <p><?= esc($s['deskripsi']) ?></p>
+              <p><?= mb_strimwidth(strip_tags($s['deskripsi']), 0, 120, "...") ?></p>
               <?php if(!empty($s['features_json']) && is_array($s['features_json'])): ?>
               <ul class="service-features-list">
                 <?php foreach (array_slice($s['features_json'], 0, 3) as $f): ?>
@@ -126,7 +126,7 @@
               <div class="card-img-full" style="background:var(--muted); display:flex; align-items:center; justify-content:center; color:var(--muted-fg);">No Image</div>
             <?php endif; ?>
             <h3><?= esc($s['name']) ?></h3>
-            <p><?= esc($s['deskripsi']) ?></p>
+            <p><?= mb_strimwidth(strip_tags($s['deskripsi']), 0, 120, "...") ?></p>
             <?php if(!empty($s['features_json']) && is_array($s['features_json'])): ?>
             <ul class="service-features-list">
               <?php foreach (array_slice($s['features_json'], 0, 3) as $f): ?>

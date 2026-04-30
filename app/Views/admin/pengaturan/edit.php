@@ -57,7 +57,7 @@
     <?php endforeach; ?>
   </div>
 
-  <div style="margin-top:2rem; position:sticky; bottom:1.5rem; display:flex; justify-content:flex-end; gap:1rem; z-index:10;">
+  <div style="margin-top:2rem; bottom:1.5rem; display:flex; justify-content:flex-end; gap:1rem; z-index:10;">
     <a href="<?= base_url('admin/pengaturan') ?>" class="btn btn-outline" style="background:#fff">Batal</a>
     <button type="submit" class="btn btn-hero" style="box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); padding: .875rem 2.5rem;">
       Simpan Semua Perubahan
@@ -65,4 +65,25 @@
   </div>
 </form>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+  selector: 'textarea[name="about_description"]',
+  plugins: [
+    'emoticons', 'fullscreen', 'code', 'preview', 'help',
+    'lists', 'link', 'image', 'media', 'table',
+    'charmap', 'pagebreak', 'nonbreaking', 'wordcount'
+  ],
+  toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table link image media | fullscreen code preview',
+  height: 400,
+  menubar: false,
+  promotion: false,
+  branding: false,
+  setup: function(editor) {
+    editor.on('keyup change blur', function() {
+      editor.save();
+    });
+  }
+});
+</script>
 <?= $this->endSection() ?>

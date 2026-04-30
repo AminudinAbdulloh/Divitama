@@ -1,12 +1,11 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('title') ?>Artikel — Divitama Consulting<?= $this->endSection() ?>
-<?= $this->section('description') ?>Wawasan terbaru seputar teknologi informasi, data center, cybersecurity, dan sertifikasi ISO.<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
 
 <section class="page-hero page-hero--artikel">
   <div class="container">
-    <div class="tag">Artikel &amp; Wawasan</div>
+    <div class="tag">Artikel</div>
     <div class="breadcrumb">
       <a href="<?= base_url() ?>">Home</a>
       <span class="breadcrumb-sep">/</span>

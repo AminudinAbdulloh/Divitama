@@ -73,19 +73,32 @@
     </div>
   </div>
 
-  <!-- Top Services -->
+  <!-- Recent Activities -->
   <div class="table-card">
-    <div class="table-card-header"><span class="table-card-title">Layanan Terpopuler</span></div>
-    <div style="padding:1.25rem;display:flex;flex-direction:column;gap:1rem">
-      <?php foreach ($topServices as $s): ?>
-      <div>
-        <div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:.375rem">
-          <span style="font-weight:500"><?= esc($s['name']) ?></span>
-          <span class="text-muted"><?= $s['pendaftar'] ?></span>
+    <div class="table-card-header"><span class="table-card-title">Aktivitas Terbaru</span></div>
+    <div style="padding:0;display:flex;flex-direction:column;">
+      <?php foreach ($recentActivities as $act): 
+        $icon = $act['type'] === 'artikel' 
+          ? '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>' 
+          : '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>';
+        $tagColor = $act['type'] === 'artikel' ? 'badge-amber' : 'badge-emerald';
+      ?>
+      <div style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--border-subtle, #f1f1f1)">
+        <div style="width:2.25rem;height:2.25rem;border-radius:var(--radius);background:var(--muted);display:flex;align-items:center;justify-content:center;color:var(--muted-fg);flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><?= $icon ?></svg>
         </div>
-        <div class="progress"><div class="progress-bar" style="width:<?= $s['percent'] ?>%"></div></div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.125rem">
+            <span class="badge <?= $tagColor ?>" style="font-size:.625rem;text-transform:uppercase;padding:.125rem .375rem"><?= $act['type'] ?></span>
+            <span style="font-size:.75rem;color:var(--muted-fg)"><?= $act['time'] ?></span>
+          </div>
+          <div style="font-size:.875rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?= esc($act['name']) ?></div>
+        </div>
       </div>
       <?php endforeach; ?>
+      <?php if(empty($recentActivities)): ?>
+        <div style="padding:2rem;text-align:center;color:var(--muted-fg);font-size:.875rem">Belum ada aktivitas.</div>
+      <?php endif; ?>
     </div>
   </div>
 </div>

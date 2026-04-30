@@ -41,7 +41,10 @@
       <input id="password" name="password" class="form-control" type="password" value="">
     </div>
 
-    <button type="submit" class="btn btn-hero" style="justify-content:center">Simpan Perubahan</button>
+    <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+      <a href="<?= base_url('/admin/pengguna') ?>" class="btn btn-outline" style="background:#fff">Batal</a>
+      <button type="submit" class="btn btn-hero">Simpan Perubahan</button>
+    </div>
   </form>
 </div>
 <?= $this->endSection() ?>
