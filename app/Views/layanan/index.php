@@ -4,11 +4,14 @@
 
 <?= $this->section('content') ?>
 
-<section class="page-hero">
+<section class="page-hero page-hero--layanan">
   <div class="container">
     <div class="tag">Layanan Kami</div>
-    <h1>Solusi IT End-to-End</h1>
-    <p>Dari konsultasi strategis hingga sertifikasi kompetensi — semua kebutuhan TI Anda dalam satu mitra terpercaya.</p>
+    <div class="breadcrumb">
+      <a href="<?= base_url() ?>">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Layanan</span>
+    </div>
   </div>
 </section>
 
@@ -17,31 +20,30 @@
     <div class="layanan-grid">
       <?php foreach ($services as $s): ?>
       <div class="layanan-card">
-        <div class="layanan-icon"><?= icon_svg($s['icon']) ?></div>
+        <?php if (!empty($s['poster'])): ?>
+          <img src="<?= base_url('uploads/poster/' . $s['poster']) ?>" alt="<?= esc($s['title']) ?>" class="card-img-full">
+        <?php else: ?>
+          <div class="card-img-full" style="background:var(--muted); display:flex; align-items:center; justify-content:center; color:var(--muted-fg);">No Image</div>
+        <?php endif; ?>
         <h3><?= esc($s['title']) ?></h3>
         <p><?= esc($s['desc']) ?></p>
         <ul class="layanan-features">
           <?php foreach ($s['features'] as $f): ?>
           <li>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             <?= esc($f) ?>
           </li>
           <?php endforeach; ?>
         </ul>
+        <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-ghost" style="margin-top:1.25rem;justify-content:center">Selengkapnya &rarr;</a>
       </div>
       <?php endforeach; ?>
     </div>
+    
+    <?= render_pagination($currentPage, $totalPages, base_url('layanan')) ?>
   </div>
 </section>
 
-<section style="background:var(--muted);padding:4rem 0">
-  <div class="container text-center" style="max-width:50rem">
-    <h2 style="font-size:1.75rem;font-weight:800">Siap memulai proyek bersama kami?</h2>
-    <p class="text-muted" style="margin-top:.75rem">Konsultasikan kebutuhan TI Anda secara gratis dengan tim ahli Divitama.</p>
-    <div style="margin-top:2rem">
-      <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Daftar Sekarang &rarr;</a>
-    </div>
-  </div>
-</section>
+
 
 <?= $this->endSection() ?>

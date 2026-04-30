@@ -54,7 +54,7 @@
     <div style="overflow-x:auto">
       <table>
         <thead><tr>
-          <th>Nama</th><th>Perusahaan</th><th>Subjek</th><th>Waktu</th><th>Status</th>
+          <th>Nama</th><th>Perusahaan</th><th>Pesan</th><th>Waktu</th><th>Status</th>
         </tr></thead>
         <tbody>
           <?php foreach ($recentMessages as $m):
@@ -63,7 +63,7 @@
           <tr>
             <td style="font-weight:600"><?= esc($m['name']) ?></td>
             <td class="text-muted"><?= esc($m['company']) ?></td>
-            <td><?= esc($m['subject']) ?></td>
+            <td><?= esc($m['pesan']) ?></td>
             <td style="font-size:.75rem;color:var(--muted-fg)"><?= esc($m['time']) ?></td>
             <td><span class="badge <?= $sc ?>"><?= $m['status'] ?></span></td>
           </tr>

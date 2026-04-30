@@ -8,29 +8,97 @@ class Dashboard extends BaseController
 {
     public function index(): string
     {
+        $db = \Config\Database::connect();
+
+        $totalPesan = (int) $db->table('contact_requests')->countAllResults();
+
+        $jumlahClient = (int) $db->table('clients')->countAllResults();
+
+        $layananAktif = (int) $db->table('services')
+            ->where('status', 'Aktif')
+            ->countAllResults();
+
+        $artikelTerbit = (int) $db->table('articles')
+            ->where('status', 'Terbit')
+            ->countAllResults();
+
+        $pesanBaru = (int) $db->table('contact_requests')
+            ->where('status', 'Baru')
+            ->countAllResults();
+
         $stats = [
-            ['label' => 'Total Pendaftar', 'value' => '1,248', 'delta' => '+12.4%',   'accent' => 'primary'],
-            ['label' => 'Layanan Aktif',   'value' => '6',     'delta' => '+1',        'accent' => 'emerald'],
-            ['label' => 'Artikel Terbit',  'value' => '32',    'delta' => '+4',        'accent' => 'amber'],
-            ['label' => 'Pesan Baru',      'value' => '27',    'delta' => '+8 hari ini','accent' => 'rose'],
+            ['label' => 'Total Pesan Masuk', 'value' => number_format($totalPesan, 0, ',', '.'), 'delta' => '', 'accent' => 'primary'],
+            ['label' => 'Layanan Aktif',     'value' => (string) $layananAktif,  'delta' => '', 'accent' => 'emerald'],
+            ['label' => 'Artikel Terbit',    'value' => (string) $artikelTerbit, 'delta' => '', 'accent' => 'amber'],
+            ['label' => 'Pesan Baru',        'value' => (string) $pesanBaru,     'delta' => '', 'accent' => 'rose'],
+            ['label' => 'Jumlah Client',     'value' => number_format($jumlahClient, 0, ',', '.'), 'delta' => '', 'accent' => 'primary'],
         ];
 
-        $recentMessages = [
-            ['name' => 'Andi Wijaya',   'company' => 'PT Cakra Mandiri', 'subject' => 'Konsultasi ISO 27001',   'time' => '5 menit lalu', 'status' => 'Baru'],
-            ['name' => 'Siti Rahma',    'company' => 'Bank Nusantara',   'subject' => 'Audit Cybersecurity',    'time' => '1 jam lalu',   'status' => 'Baru'],
-            ['name' => 'Budi Santoso',  'company' => 'Telkom Group',     'subject' => 'Pelatihan BNSP',         'time' => '3 jam lalu',   'status' => 'Diproses'],
-            ['name' => 'Linda Pratiwi', 'company' => 'Sinar Jaya',       'subject' => 'Perencanaan TI',         'time' => 'Kemarin',      'status' => 'Selesai'],
-            ['name' => 'Rizky Ahmad',   'company' => 'PT Global Niaga',  'subject' => 'Konsultan Data Center',  'time' => '2 hari lalu',  'status' => 'Selesai'],
-        ];
+        $recentRows = $db->table('contact_requests')
+            ->select([
+                'contact_requests.status',
+                'contact_requests.pesan',
+                'contact_requests.created_at',
+                'clients.nama',
+                'clients.perusahaan',
+                'clients.email',
+                'clients.telepon as phone',
+            ])
+            ->join('clients', 'clients.id = contact_requests.client_id', 'left')
+            ->orderBy('contact_requests.created_at', 'DESC')
+            ->limit(5)
+            ->get()
+            ->getResultArray();
 
-        $topServices = [
-            ['name' => 'Konsultan Cybersecurity',        'pendaftar' => 320, 'percent' => 88],
-            ['name' => 'Pelatihan & Sertifikasi BNSP',   'pendaftar' => 280, 'percent' => 76],
-            ['name' => 'Konsultan ISO Series',            'pendaftar' => 245, 'percent' => 67],
-            ['name' => 'Konsultan Data Center',           'pendaftar' => 198, 'percent' => 54],
-            ['name' => 'Konsultan Perencanaan TI',        'pendaftar' => 165, 'percent' => 45],
-        ];
+        $recentMessages = array_map(function (array $m): array {
+            return [
+                'name'    => $m['nama'] ?? '',
+                'company' => $m['perusahaan'] ?? '',
+                'pesan'   => mb_strimwidth(strip_tags($m['pesan'] ?? ''), 0, 80, '...'),
+                'time'    => $m['created_at'] ?? null,
+                'status'  => $m['status'] ?? 'Baru',
+            ];
+        }, $recentRows);
+
+        foreach ($recentMessages as &$m) {
+            $m['time'] = $this->formatRelativeTime($m['time']);
+        }
+        unset($m);
+
+        $topServices = [];
 
         return view('admin/dashboard', compact('stats', 'recentMessages', 'topServices'));
+    }
+
+    private function formatRelativeTime(?string $datetime): string
+    {
+        if (! $datetime) {
+            return '-';
+        }
+
+        try {
+            $t = new \DateTime($datetime);
+            $now = new \DateTime('now');
+            $diff = $t->diff($now);
+
+            if ($diff->d >= 2) {
+                return $diff->d . ' hari lalu';
+            }
+            if ($diff->d === 1) {
+                return 'Kemarin';
+            }
+            if ($diff->h >= 1) {
+                return $diff->h . ' jam lalu';
+            }
+
+            $minutes = $diff->i + ($diff->h * 60);
+            if ($minutes < 60) {
+                return $minutes <= 1 ? '1 menit lalu' : $minutes . ' menit lalu';
+            }
+
+            return 'Baru saja';
+        } catch (\Throwable $e) {
+            return '-';
+        }
     }
 }

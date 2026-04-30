@@ -5,6 +5,15 @@
   <h1 class="admin-page-title">Pesan Masuk</h1>
   <p class="admin-page-sub">Pesan dari halaman kontak &amp; form pendaftaran.</p>
 </div>
+
+<form method="get" action="" style="margin-bottom:1.25rem;display:flex;gap:.75rem;align-items:center;max-width:30rem">
+  <div style="position:relative;flex:1">
+    <svg style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);pointer-events:none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="var(--muted-fg)" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" name="q" value="<?= esc($q ?? '') ?>" placeholder="Cari nama, email, atau telepon..." style="width:100%;padding:.625rem .75rem .625rem 2.25rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;box-sizing:border-box;">
+  </div>
+  <button type="submit" class="btn btn-outline btn-sm">Cari</button>
+  <?php if (!empty($q)): ?><a href="?" class="btn btn-ghost btn-sm">Reset</a><?php endif; ?>
+</form>
 <div style="display:flex;flex-direction:column;gap:1rem">
   <?php foreach ($messages as $m):
     $sc = $m['status']==='Baru' ? 'badge-primary' : ($m['status']==='Diproses' ? 'badge-amber' : 'badge-emerald');
@@ -16,7 +25,7 @@
           <h3 style="font-weight:700"><?= esc($m['nama']) ?></h3>
           <span class="badge <?= $sc ?>"><?= $m['status'] ?></span>
         </div>
-        <p style="margin-top:.25rem;font-size:.875rem;font-weight:600;color:var(--primary)"><?= esc($m['subject']) ?></p>
+
         <p style="margin-top:.5rem;font-size:.875rem;color:var(--muted-fg)"><?= esc($m['pesan']) ?></p>
         <div class="message-meta">
           <span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><?= esc($m['perusahaan']) ?></span>
@@ -25,11 +34,22 @@
         </div>
       </div>
       <div style="display:flex;gap:.5rem;flex-shrink:0">
-        <button class="btn btn-outline btn-sm">Balas</button>
-        <button class="btn btn-hero btn-sm">Tandai Selesai</button>
+        <form action="<?= base_url('admin/pesan/ubah-status/' . $m['id']) ?>" method="post" style="margin:0">
+          <?= csrf_field() ?>
+          <input type="hidden" name="status" value="Diproses">
+          <button class="btn btn-outline btn-sm" type="submit">Balas</button>
+        </form>
+        <form action="<?= base_url('admin/pesan/ubah-status/' . $m['id']) ?>" method="post" style="margin:0">
+          <?= csrf_field() ?>
+          <input type="hidden" name="status" value="Selesai">
+          <button class="btn btn-hero btn-sm" type="submit">Tandai Selesai</button>
+        </form>
       </div>
     </div>
   </div>
   <?php endforeach; ?>
 </div>
+
+<?= render_pagination($currentPage, $totalPages, base_url('admin/pesan'), ['q' => $q], true) ?>
+
 <?= $this->endSection() ?>
