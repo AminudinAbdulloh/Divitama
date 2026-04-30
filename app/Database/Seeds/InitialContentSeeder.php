@@ -16,7 +16,6 @@ class InitialContentSeeder extends Seeder
             $services = [
                 [
                     'name' => 'Konsultan Perencanaan Teknologi Informasi',
-                    'kategori' => 'Konsultasi',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'network',
@@ -25,7 +24,6 @@ class InitialContentSeeder extends Seeder
                 ],
                 [
                     'name' => 'Konsultan Data Center',
-                    'kategori' => 'Konsultasi',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'server',
@@ -34,7 +32,6 @@ class InitialContentSeeder extends Seeder
                 ],
                 [
                     'name' => 'Konsultan Cybersecurity',
-                    'kategori' => 'Konsultasi',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'lock',
@@ -43,7 +40,6 @@ class InitialContentSeeder extends Seeder
                 ],
                 [
                     'name' => 'Konsultan ISO Series',
-                    'kategori' => 'Sertifikasi',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'award',
@@ -52,7 +48,6 @@ class InitialContentSeeder extends Seeder
                 ],
                 [
                     'name' => 'Lembaga Pelatihan Kompetensi',
-                    'kategori' => 'Pelatihan',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'graduation-cap',
@@ -61,7 +56,6 @@ class InitialContentSeeder extends Seeder
                 ],
                 [
                     'name' => 'Sertifikasi BNSP & Internasional',
-                    'kategori' => 'Sertifikasi',
                     'harga' => 'Custom',
                     'status' => 'Aktif',
                     'icon_key' => 'file-check',
@@ -232,9 +226,6 @@ class InitialContentSeeder extends Seeder
 
                 $db->table('contact_requests')->insert([
                     'client_id' => $clientId,
-                    'request_type' => $r['request_type'],
-                    'layanan' => $r['layanan'],
-                    'subject' => $r['subject'],
                     'pesan' => $r['pesan'],
                     'status' => $r['status'],
                     'created_at' => $r['created_at'],

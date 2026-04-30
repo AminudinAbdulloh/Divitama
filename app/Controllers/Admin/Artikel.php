@@ -53,7 +53,7 @@ class Artikel extends BaseController
             'judul'    => 'required|min_length[5]|max_length[250]',
             'content'  => 'required|min_length[10]',
             'status'   => 'required|in_list[Draft,Terbit]',
-            'poster'   => 'permit_empty|is_image[poster]|max_size[poster,2048]',
+            'poster'   => 'permit_empty|is_image[poster]|max_size[poster,2048]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]|ext_in[poster,jpg,jpeg,png,webp]',
         ];
 
         if (! $this->validate($rules)) {
@@ -104,7 +104,7 @@ class Artikel extends BaseController
             'judul'    => 'required|min_length[5]|max_length[250]',
             'content'  => 'required|min_length[10]',
             'status'   => 'required|in_list[Draft,Terbit]',
-            'poster'   => 'permit_empty|is_image[poster]|max_size[poster,2048]',
+            'poster'   => 'permit_empty|is_image[poster]|max_size[poster,2048]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]|ext_in[poster,jpg,jpeg,png,webp]',
         ];
 
         if (! $this->validate($rules)) {

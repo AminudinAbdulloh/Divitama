@@ -47,7 +47,7 @@ class Layanan extends BaseController
 
         $posterFile = $this->request->getFile('poster');
         if ($posterFile && $posterFile->getError() !== UPLOAD_ERR_NO_FILE) {
-            $rules['poster'] = 'max_size[poster,2048]|is_image[poster]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]';
+            $rules['poster'] = 'max_size[poster,2048]|is_image[poster]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]|ext_in[poster,jpg,jpeg,png,webp]';
         }
 
         if (! $this->validate($rules)) {
@@ -102,7 +102,7 @@ class Layanan extends BaseController
 
         $posterFile = $this->request->getFile('poster');
         if ($posterFile && $posterFile->getError() !== UPLOAD_ERR_NO_FILE) {
-            $rules['poster'] = 'max_size[poster,2048]|is_image[poster]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]';
+            $rules['poster'] = 'max_size[poster,2048]|is_image[poster]|mime_in[poster,image/jpg,image/jpeg,image/png,image/webp]|ext_in[poster,jpg,jpeg,png,webp]';
         }
 
         if (! $this->validate($rules)) {

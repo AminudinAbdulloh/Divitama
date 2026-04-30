@@ -10,24 +10,32 @@ if (! function_exists('get_setting')) {
      */
     function get_setting(string $key, $default = null)
     {
-        $model = new \App\Models\SettingModel();
-        $val = $model->getVal($key);
+        static $settings_cache = [];
         
-        if ($val === null) {
-            return $default;
+        if (isset($settings_cache[$key])) {
+            return $settings_cache[$key];
         }
+
+        $model = new \App\Models\SettingModel();
+        $setting = $model->where('key', $key)->first();
+        
+        if (! $setting) {
+            return $settings_cache[$key] = $default;
+        }
+
+        $val = $setting['value'];
 
         // Handle image path
-        $setting = $model->where('key', $key)->first();
-        if ($setting && $setting['type'] === 'image' && !empty($val)) {
+        if ($setting['type'] === 'image' && !empty($val)) {
             // Check if it's a default asset or uploaded
             if (file_exists(FCPATH . 'uploads/settings/' . $val)) {
-                return base_url('uploads/settings/' . $val);
+                $val = base_url('uploads/settings/' . $val);
+            } else {
+                $val = base_url('assets/' . $val);
             }
-            return base_url('assets/' . $val);
         }
 
-        return $val;
+        return $settings_cache[$key] = $val;
     }
 }
 
@@ -38,6 +46,10 @@ if (! function_exists('wa_link')) {
     function wa_link(string $message = '')
     {
         $phone = get_setting('contact_whatsapp');
+        if (empty($phone)) {
+            return '#'; // Fallback if no phone set
+        }
+        
         // Clean phone number (remove +, spaces, etc)
         $phone = preg_replace('/[^0-9]/', '', $phone);
         

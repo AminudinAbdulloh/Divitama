@@ -28,6 +28,12 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
+        // Rate Limiting (Throttling)
+        $throttler = \Config\Services::throttler();
+        if ($throttler->check(md5($this->request->getIPAddress()), 5, MINUTE) === false) {
+            return redirect()->back()->withInput()->with('error', 'Terlalu banyak percobaan login. Silakan coba lagi nanti.');
+        }
+
         $email = (string) $this->request->getPost('email');
         $password = (string) $this->request->getPost('password');
 

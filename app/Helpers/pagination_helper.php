@@ -15,7 +15,8 @@ function render_pagination(int $currentPage, int $totalPages, string $baseUrl, a
     }
 
     $buildUrl = function (int $page) use ($baseUrl, $extraParams): string {
-        $params = array_merge($extraParams, ['page' => $page]);
+        $cleanParams = array_filter($extraParams, fn($v) => $v !== null && $v !== '');
+        $params = array_merge($cleanParams, ['page' => $page]);
         return $baseUrl . '?' . http_build_query($params);
     };
 

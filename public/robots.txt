@@ -5,5 +5,5 @@ Allow: /
 Disallow: /admin/
 Disallow: /login
 
-# Sitemaps
-Sitemap: <?= base_url('sitemap.xml') ?>
+# Sitemaps (Replace with actual domain if known, or relative path)
+Sitemap: /sitemap.xml

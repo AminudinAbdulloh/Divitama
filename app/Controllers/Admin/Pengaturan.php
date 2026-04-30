@@ -46,6 +46,12 @@ class Pengaturan extends BaseController
             
             $setting = $model->where('key', $key)->first();
             if ($setting && $setting['type'] !== 'image') {
+                // Sanitize contact_map to only allow iframes
+                if ($key === 'contact_map' && !empty($value)) {
+                    if (stripos($value, '<iframe') === false) {
+                        $value = strip_tags($value); // Basic protection
+                    }
+                }
                 $model->update($setting['id'], ['value' => $value]);
             }
         }

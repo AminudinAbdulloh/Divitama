@@ -37,9 +37,17 @@ class Pesan extends BaseController
             ->groupEnd();
         }
 
-        // Clone builder for counting
-        $countBuilder = clone $builder;
-        $total = $countBuilder->countAllResults(false);
+        // Count query
+        $countBuilder = $db->table('contact_requests')
+            ->join('clients', 'clients.id = contact_requests.client_id', 'left');
+        if ($q !== '') {
+            $countBuilder->groupStart()
+                ->like('clients.nama', $q)
+                ->orLike('clients.email', $q)
+                ->orLike('clients.telepon', $q)
+            ->groupEnd();
+        }
+        $total = $countBuilder->countAllResults();
         
         $messages = $builder->get($perPage, ($page - 1) * $perPage)->getResultArray();
         $totalPages = ceil($total / $perPage);

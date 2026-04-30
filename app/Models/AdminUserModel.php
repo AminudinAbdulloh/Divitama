@@ -8,6 +8,7 @@ class AdminUserModel extends Model
 {
     protected $table = 'admin_users';
     protected $primaryKey = 'id';
+    protected $hidden     = ['password_hash'];
 
     protected $allowedFields = [
         'name',

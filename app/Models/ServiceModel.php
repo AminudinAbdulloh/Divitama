@@ -11,7 +11,6 @@ class ServiceModel extends Model
 
     protected $allowedFields = [
         'name',
-        'kategori',
         'status',
         'poster_image',
         'deskripsi',
