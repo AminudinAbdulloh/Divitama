@@ -6,7 +6,7 @@
   <title><?= $this->renderSection('title') ?></title>
   <meta name="description" content="<?= $this->renderSection('description') ?>">
   <?= $this->renderSection('meta') ?>
-  <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('css/style.css') ?>?v=<?= filemtime(FCPATH . 'css/style.css') ?>">
 </head>
 <body>
 
@@ -93,16 +93,16 @@
       </div>
       <div>
         <h4>Kontak</h4>
-        <ul>
+        <ul class="footer-kontak-list">
           <li class="footer-contact-item">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#c0392b" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
             <span><?= get_setting('contact_address') ?></span>
           </li>
-          <li class="footer-contact-item">
+          <li class="footer-contact-item footer-contact-phone">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#c0392b" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.18a16 16 0 006.09 6.09l1.71-1.34a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             <span><?= get_setting('contact_phone') ?></span>
           </li>
-          <li class="footer-contact-item">
+          <li class="footer-contact-item footer-contact-email">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#c0392b" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span><?= get_setting('contact_email') ?></span>
           </li>
