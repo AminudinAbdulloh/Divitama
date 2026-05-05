@@ -1547,10 +1547,6 @@ svg.icon {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .about-grid {
     grid-template-columns: 1fr;
   }
