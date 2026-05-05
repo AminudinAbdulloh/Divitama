@@ -32,6 +32,7 @@ $routes->group('admin', ['filter' => 'adminauth'], function ($routes) {
     $routes->post('pengaturan/update', 'Admin\Pengaturan::update');
 
     $routes->post('pesan/ubah-status/(:num)', 'Admin\Pesan::ubahStatus/$1');
+    $routes->post('pesan/hapus/(:num)', 'Admin\Pesan::hapus/$1');
 
     // Layanan CRUD
     $routes->get('layanan/tambah', 'Admin\Layanan::tambah');

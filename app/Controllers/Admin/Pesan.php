@@ -75,4 +75,13 @@ class Pesan extends BaseController
 
         return redirect()->to('/admin/pesan')->with('success', 'Status pesan diperbarui.');
     }
+
+    public function hapus(int $id): RedirectResponse
+    {
+        $model = new \App\Models\ContactRequestModel();
+        if ($model->delete($id)) {
+            return redirect()->to('/admin/pesan')->with('success', 'Pesan berhasil dihapus.');
+        }
+        return redirect()->to('/admin/pesan')->with('error', 'Gagal menghapus pesan.');
+    }
 }
