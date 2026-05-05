@@ -51,7 +51,7 @@
         <div class="detail-cta-box" style="margin:0; text-align:left; padding:1.25rem;">
           <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.5rem; color:#fff;">Tertarik dengan layanan ini?</h3>
           <p style="font-size:0.875rem; margin-bottom:1.5rem; color:rgba(255,255,255,0.8);">Diskusikan kebutuhan spesifik Anda dengan tim ahli kami.</p>
-          <a href="<?= wa_link() ?>" target="_blank" class="btn" style="background:#e11d48; color:#fff; border:none; width:100%; justify-content:center;">Daftar Sekarang &rarr;</a>
+          <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero" style="width:100%; justify-content:center;">Daftar Sekarang &rarr;</a>
         </div>
 
         <!-- Layanan Lainnya -->

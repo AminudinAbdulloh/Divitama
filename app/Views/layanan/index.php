@@ -26,7 +26,7 @@
         <?php endif; ?>
         <h3><?= esc($s['title']) ?></h3>
         <p><?= mb_strimwidth(strip_tags($s['desc']), 0, 150, "...") ?></p>
-        <ul class="layanan-features">
+        <ul class="layanan-features" style="margin-bottom:1.25rem;">
           <?php foreach ($s['features'] as $f): ?>
           <li>
             <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -34,7 +34,7 @@
           </li>
           <?php endforeach; ?>
         </ul>
-        <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-ghost" style="margin-top:1.25rem;justify-content:center">Selengkapnya &rarr;</a>
+        <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-hero btn-sm" style="margin-top:auto;justify-content:center;">Selengkapnya &rarr;</a>
       </div>
       <?php endforeach; ?>
     </div>

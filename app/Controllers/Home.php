@@ -7,7 +7,23 @@ class Home extends BaseController
     public function index(): string
     {
         $serviceModel = new \App\Models\ServiceModel();
-        $services = $serviceModel->where('status', 'Aktif')->findAll();
+        $rawServices  = $serviceModel->where('status', 'Aktif')->findAll();
+
+        $services = [];
+        foreach ($rawServices as $s) {
+            $raw = $s['features_json'] ?? null;
+            if (is_array($raw)) {
+                $features = $raw;
+            } elseif (is_string($raw) && $raw !== '') {
+                $decoded  = json_decode($raw, true);
+                $features = is_array($decoded) ? $decoded : [];
+            } else {
+                $features = [];
+            }
+            $s['features_json'] = $features;
+            $services[] = $s;
+        }
+
 
         $articleModel = new \App\Models\ArticleModel();
         $rows = $articleModel->where('status', 'Terbit')->orderBy('published_at', 'DESC')->limit(3)->findAll();

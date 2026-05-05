@@ -35,7 +35,7 @@
           </div>
           <h2><?= esc($a['title']) ?></h2>
           <p><?= esc($a['excerpt']) ?></p>
-          <a href="<?= base_url('artikel/' . $a['id']) ?>" class="artikel-read">Baca selengkapnya &rarr;</a>
+          <a href="<?= base_url('artikel/' . $a['id']) ?>" class="btn btn-hero btn-sm" style="margin-top:1.25rem;justify-content:center;">Baca Selengkapnya &rarr;</a>
         </div>
       </article>
       <?php endforeach; ?>

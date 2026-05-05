@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 
-<?= $this->section('title') ?>Home — Divitama Consulting<?= $this->endSection() ?>
+<?= $this->section('title') ?>Divitama Consulting<?= $this->endSection() ?>
 <?= $this->section('description') ?>PT. Dinamika Visitama Indonesia: Konsultan TI, Data Center, Cybersecurity, ISO Series, dan Pelatihan Sertifikasi BNSP.<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -15,7 +15,7 @@
     <h1><?= get_setting('hero_title') ?></h1>
     <p><?= get_setting('hero_description') ?></p>
     <div class="hero-btns">
-      <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero btn-lg">Hubungi Kami &rarr;</a>
+      <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Hubungi Kami &rarr;</a>
       <a href="<?= base_url('layanan') ?>" class="btn btn-outline-light btn-lg">Lihat Layanan</a>
     </div>
   </div>
@@ -72,7 +72,7 @@
               <p><?= mb_strimwidth(strip_tags($s['deskripsi']), 0, 120, "...") ?></p>
               <?php if(!empty($s['features_json']) && is_array($s['features_json'])): ?>
               <ul class="service-features-list">
-                <?php foreach (array_slice($s['features_json'], 0, 3) as $f): ?>
+                <?php foreach ($s['features_json'] as $f): ?>
                 <li>
                   <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                   <?= esc($f) ?>
@@ -80,7 +80,7 @@
                 <?php endforeach; ?>
               </ul>
               <?php endif; ?>
-              <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-ghost" style="margin-top:auto;justify-content:center;padding-top:1.25rem;">Selengkapnya &rarr;</a>
+              <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-hero btn-sm" style="margin-top:auto;justify-content:center;">Selengkapnya &rarr;</a>
             </div>
             <?php endforeach; ?>
           </div>
@@ -129,7 +129,7 @@
             <p><?= mb_strimwidth(strip_tags($s['deskripsi']), 0, 120, "...") ?></p>
             <?php if(!empty($s['features_json']) && is_array($s['features_json'])): ?>
             <ul class="service-features-list">
-              <?php foreach (array_slice($s['features_json'], 0, 3) as $f): ?>
+              <?php foreach ($s['features_json'] as $f): ?>
               <li>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
                 <?= esc($f) ?>
@@ -137,13 +137,13 @@
               <?php endforeach; ?>
             </ul>
             <?php endif; ?>
-            <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-ghost" style="margin-top:auto;justify-content:center;padding-top:1.25rem;">Selengkapnya &rarr;</a>
+            <a href="<?= base_url('layanan/' . $s['id']) ?>" class="btn btn-hero btn-sm" style="margin-top:auto;justify-content:center;">Selengkapnya &rarr;</a>
           </div>
           <?php endforeach; ?>
         </div>
       <?php endif; ?>
     <div class="text-center" style="margin-top:3rem">
-      <a href="<?= base_url('layanan') ?>" class="btn btn-outline btn-lg">Pelajari Semua Layanan &rarr;</a>
+      <a href="<?= base_url('layanan') ?>" class="btn btn-hero btn-lg">Pelajari Semua Layanan &rarr;</a>
     </div>
   </div>
 </section>
@@ -174,13 +174,13 @@
           </div>
           <h2><?= esc($a['title']) ?></h2>
           <p><?= esc($a['excerpt']) ?></p>
-          <a href="<?= base_url('artikel/' . $a['id']) ?>" class="artikel-read">Baca selengkapnya &rarr;</a>
+          <a href="<?= base_url('artikel/' . $a['id']) ?>" class="btn btn-hero btn-sm" style="margin-top:1.25rem;justify-content:center;">Baca Selengkapnya &rarr;</a>
         </div>
       </article>
       <?php endforeach; ?>
     </div>
     <div class="text-center" style="margin-top:3rem">
-      <a href="<?= base_url('artikel') ?>" class="btn btn-outline btn-lg">Lihat Semua Artikel &rarr;</a>
+      <a href="<?= base_url('artikel') ?>" class="btn btn-hero btn-lg">Lihat Semua Artikel &rarr;</a>
     </div>
     <?php else: ?>
     <div class="text-center text-muted">Belum ada artikel yang diterbitkan.</div>
@@ -214,7 +214,7 @@
     <h2>Apalagi yang Anda tunggu?</h2>
     <p>Hubungi kami dan jadikan Divitama Consulting sebagai Partner IT Terbaik Anda.</p>
     <div class="cta-btns">
-      <a href="<?= base_url('kontak') ?>" class="btn btn-hero btn-lg">Daftar Sekarang &rarr;</a>
+      <a href="<?= wa_link() ?>" target="_blank" class="btn btn-hero btn-lg">Daftar Sekarang &rarr;</a>
       <a href="<?= base_url('layanan') ?>" class="btn btn-outline-light btn-lg">Lihat Layanan</a>
     </div>
   </div>
